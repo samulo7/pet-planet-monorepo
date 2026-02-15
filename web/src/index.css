@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-500: #20b9de;
+  --color-primary-600: #0f95c2;
+  --radius-card: 1.5rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(180deg, #dff8ff 0%, #b8e6ff 45%, #8dc8ff 100%);
+  color: #08314c;
+}
