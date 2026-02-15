@@ -215,10 +215,25 @@ const HomePage: React.FC = () => {
                     <button
                       key={video.id}
                       onClick={() => navigate(`/video/${video.id}`)}
-                      className="rounded-2xl border border-cyan-100 bg-cyan-50/80 p-3 text-left transition hover:-translate-y-0.5 hover:bg-cyan-100/80"
+                      className="group overflow-hidden rounded-2xl border border-cyan-100 bg-cyan-50/80 text-left transition hover:-translate-y-0.5 hover:bg-cyan-100/80"
                     >
-                      <p className="line-clamp-1 text-sm font-semibold text-cyan-900">{video.title}</p>
-                      <p className="mt-1 text-xs text-cyan-700/80">{video.view_count || 0} 次观看</p>
+                      <div className="aspect-video bg-cyan-100/70">
+                        {resolveAssetUrl(video.cover_url) ? (
+                          <img
+                            src={resolveAssetUrl(video.cover_url) || ''}
+                            alt={video.title}
+                            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-cyan-700">
+                            封面生成中
+                          </div>
+                        )}
+                      </div>
+                      <div className="p-3">
+                        <p className="line-clamp-1 text-sm font-semibold text-cyan-900">{video.title}</p>
+                        <p className="mt-1 text-xs text-cyan-700/80">{video.view_count || 0} 次观看</p>
+                      </div>
                     </button>
                   ))}
                 </div>
