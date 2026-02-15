@@ -10,6 +10,15 @@ type ImageRepository struct {
 	db *gorm.DB
 }
 
+func (r *ImageRepository) SumLikeCountByUserID(userID uint64) (int64, error) {
+	var sum int64
+	err := r.db.Model(&model.Image{}).
+		Where("user_id = ? AND status = ?", userID, model.ImageStatusNormal).
+		Select("COALESCE(SUM(like_count), 0)").
+		Scan(&sum).Error
+	return sum, err
+}
+
 func NewImageRepository(db *gorm.DB) *ImageRepository {
 	return &ImageRepository{db: db}
 }

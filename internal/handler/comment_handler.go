@@ -18,6 +18,7 @@ type CommentHandler struct {
 	notificationService *service.NotificationService // ⭐ 新增
 	videoService        *service.VideoService        // ⭐ 新增
 	imageService        *service.ImageService        // ⭐ 新增
+	experienceService   *service.ExperienceService
 	likeService         *service.LikeService
 }
 
@@ -26,6 +27,7 @@ func NewCommentHandler(
 	notificationService *service.NotificationService, // ⭐ 新增
 	videoService *service.VideoService, // ⭐ 新增
 	imageService *service.ImageService, // ⭐ 新增
+	experienceService *service.ExperienceService,
 	likeService *service.LikeService,
 ) *CommentHandler {
 	return &CommentHandler{
@@ -33,6 +35,7 @@ func NewCommentHandler(
 		notificationService: notificationService, // ⭐ 新增
 		videoService:        videoService,        // ⭐ 新增
 		imageService:        imageService,        // ⭐ 新增
+		experienceService:   experienceService,
 		likeService:         likeService,
 	}
 }
@@ -85,7 +88,10 @@ func (h *CommentHandler) Create(c *gin.Context) {
 			targetType = "image"
 		}
 	case 3: // 经验帖（如果有的话）
-		// TODO: 获取经验帖作者
+		authorID, err := h.experienceService.GetAuthorID(uint64(req.TargetID))
+		if err == nil && authorID > 0 {
+			targetUserID = authorID
+		}
 		targetType = "experience"
 	}
 

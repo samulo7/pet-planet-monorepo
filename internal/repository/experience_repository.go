@@ -12,6 +12,24 @@ type ExperienceRepository struct {
 	db *gorm.DB
 }
 
+func (r *ExperienceRepository) GetAuthorIDByPostID(id uint64) (uint64, error) {
+	var post model.ExperiencePost
+	err := r.db.Model(&model.ExperiencePost{}).
+		Where("id = ? AND status = 1", id).
+		Select("user_id").
+		First(&post).Error
+	return post.UserID, err
+}
+
+func (r *ExperienceRepository) SumLikeCountByUserID(userID uint64) (int64, error) {
+	var sum int64
+	err := r.db.Model(&model.ExperiencePost{}).
+		Where("user_id = ? AND status = 1", userID).
+		Select("COALESCE(SUM(like_count), 0)").
+		Scan(&sum).Error
+	return sum, err
+}
+
 func NewExperienceRepository(db *gorm.DB) *ExperienceRepository {
 	return &ExperienceRepository{db: db}
 }

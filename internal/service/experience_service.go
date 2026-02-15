@@ -121,6 +121,10 @@ func (s *ExperienceService) GetByID(id uint64) (*model.ExperiencePost, error) {
 }
 
 // 获取经验帖列表
+func (s *ExperienceService) GetAuthorID(postID uint64) (uint64, error) {
+	return s.experienceRepo.GetAuthorIDByPostID(postID)
+}
+
 func (s *ExperienceService) GetList(filters map[string]interface{}, page, pageSize int) ([]*model.ExperiencePost, int64, error) {
 	return s.experienceRepo.GetList(filters, page, pageSize)
 }

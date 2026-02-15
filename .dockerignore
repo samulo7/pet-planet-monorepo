@@ -1,0 +1,8 @@
+.git
+.gitignore
+node_modules
+config/
+tmp
+testdata
+*.log
+.DS_Store

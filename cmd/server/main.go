@@ -1,4 +1,4 @@
-﻿package main
+package main
 
 import (
 	"fmt"
@@ -112,7 +112,7 @@ func setupRouter(db *gorm.DB, logger *zap.Logger, cfg *config.Config) *gin.Engin
 	experienceRepo := repository.NewExperienceRepository(db)
 
 	// 初始化 Service
-	reputationService := service.NewReputationService(userRepo, videoRepo, imageRepo, catfoodReviewRepo)
+	reputationService := service.NewReputationService(userRepo, videoRepo, imageRepo, experienceRepo, catfoodReviewRepo)
 	userService := service.NewUserService(userRepo, videoRepo, imageRepo, reputationService)
 	videoService := service.NewVideoService(videoRepo, uploader)
 	imageService := service.NewImageService(imageRepo, uploader)
@@ -132,7 +132,7 @@ func setupRouter(db *gorm.DB, logger *zap.Logger, cfg *config.Config) *gin.Engin
 	videoHandler := handler.NewVideoHandler(videoService, likeService)
 	imageHandler := handler.NewImageHandler(imageService)
 	likeHandler := handler.NewLikeHandler(likeService, notificationService, videoService, imageService, commentService)
-	commentHandler := handler.NewCommentHandler(commentService, notificationService, videoService, imageService, likeService)
+	commentHandler := handler.NewCommentHandler(commentService, notificationService, videoService, imageService, experienceService, likeService)
 	collectionHandler := handler.NewCollectionHandler(collectionService)
 	followHandler := handler.NewUserFollowHandler(followService, notificationService)
 	usercatHandler := handler.NewUserCatHandler(usercatService)

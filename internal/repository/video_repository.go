@@ -10,6 +10,15 @@ type VideoRepository struct {
 	db *gorm.DB
 }
 
+func (r *VideoRepository) SumLikeCountByUserID(userID uint64) (int64, error) {
+	var sum int64
+	err := r.db.Model(&model.Video{}).
+		Where("user_id = ? AND status = ?", userID, 1).
+		Select("COALESCE(SUM(like_count), 0)").
+		Scan(&sum).Error
+	return sum, err
+}
+
 func NewVideoRepository(db *gorm.DB) *VideoRepository {
 	return &VideoRepository{db: db}
 }
