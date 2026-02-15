@@ -1,11 +1,16 @@
 ﻿param(
     [string]$Status = "3",
     [int]$Limit = 0,
+    [string]$MySQLPassword = $env:MYSQL_ROOT_PASSWORD,
     [switch]$IncludeDeleted,
     [switch]$DryRun
 )
 
 $ErrorActionPreference = "Stop"
+
+if ([string]::IsNullOrWhiteSpace($MySQLPassword)) {
+    $MySQLPassword = "change_me"
+}
 
 function Test-StatusList([string]$raw) {
     $parts = $raw.Split(",") | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" }
@@ -37,7 +42,7 @@ if ($Limit -gt 0) {
 }
 
 $sql = "SELECT id,video_url FROM videos WHERE transcode_status IN ($statusCsv)$whereDeleted ORDER BY id ASC$limitSql;"
-$rows = docker compose exec mysql mysql -N -uroot -p454142349lltc -D petplanet -e $sql
+$rows = docker compose exec mysql mysql -N -uroot -p$MySQLPassword -D petplanet -e $sql
 
 if (-not $rows -or $rows.Count -eq 0) {
     Write-Host "No matched videos. status=[$statusCsv]"
